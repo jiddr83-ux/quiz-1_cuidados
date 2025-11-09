@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz — Cuidados de Higiene e Conforto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.umd.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gradient-to-b from-emerald-50 to-white min-h-screen flex items-center justify-center p-6">
+  <div id="app" class="w-full max-w-3xl bg-white/80 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-10"></div>
+
+  <script type="module">
+    const QUESTIONS = [
+      { q: "Antes de iniciar os cuidados de higiene, o que é fundamental fazer?", options: ["Calçar as luvas diretamente", "Preparar o material e higienizar as mãos 🧴", "Perguntar se o utente quer tomar banho 🚿", "Fechar a porta do quarto"], correct: 1 },
+      { q: "Qual deve ser a temperatura ideal da água do banho?", options: ["Fria ❄️", "Morna 🌡️", "Quente 🔥", "A temperatura que o auxiliar preferir"], correct: 1 },
+      { q: "Ao realizar a higiene íntima, a limpeza deve ser feita…", options: ["De trás para a frente 🚫", "De frente para trás ✅", "Em movimentos circulares", "Sem direção"], correct: 1 },
+      { q: "O que se deve observar durante o banho?", options: ["Se o utente fala", "Alterações na pele 👀", "Se a toalha é bonita", "Se o sabonete faz espuma"], correct: 1 },
+      { q: "Quando se faz a higiene oral a um utente acamado, deve-se…", options: ["Usar escova seca", "Usar pouca água e proteger o lençol 💧", "Dar um copo cheio de água", "Não fazer"], correct: 1 },
+      { q: "O conforto do utente após a higiene inclui:", options: ["Roupa limpa 👕", "Posição confortável 🛏️", "Temperatura agradável 🌡️", "Todas as anteriores"], correct: 3 },
+      { q: "O que deve ser evitado durante o banho?", options: ["Falar com o utente", "Deixar o utente exposto 🚫", "Usar luvas", "Observar a pele"], correct: 1 },
+      { q: "Quando deve ser trocada a roupa da cama?", options: ["1x por semana", "Sempre que suja 🛏️", "Quando o enfermeiro pedir", "Todos os dias"], correct: 1 },
+      { q: "O que fazer se encontrar uma ferida nova?", options: ["Ignorar", "Tapar com compressa", "Informar o enfermeiro ⚠️", "Limpar e continuar"], correct: 2 },
+      { q: "Qual demonstra empatia e respeito?", options: ["Falar e explicar 💬", "Fazer rápido e em silêncio", "Evitar contacto visual", "Não perguntar preferências"], correct: 0 },
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    const app = document.getElementById('app');
+
+    function renderQuestion() {
+      const q = QUESTIONS[index];
+      app.innerHTML = `
+        <header class='flex items-center gap-3 mb-6'>
+          <div class='bg-amber-100 p-3 rounded-xl shadow-inner'><svg data-lucide="heart" class="w-6 h-6 text-rose-500"></svg></div>
+          <h1 class='text-xl font-bold flex-1'>Quiz — Cuidados de Higiene e Conforto</h1>
+          <div class='text-sm text-slate-700'>Pergunta ${index + 1}/${QUESTIONS.length}</div>
+        </header>
+        <div class='p-6 rounded-xl border bg-gradient-to-b from-white to-amber-50'>
+          <h2 class='text-lg font-semibold mb-4'>${q.q}</h2>
+          <div class='grid grid-cols-1 md:grid-cols-2 gap-3'>
+            ${q.options.map((opt, i) => `<button class='option flex items-center gap-3 p-3 rounded-lg text-left shadow-sm hover:shadow-md bg-white' data-index='${i}'><div class='w-9 h-9 rounded-full bg-amber-100 flex items-center justify-center font-semibold'>${String.fromCharCode(65 + i)}</div>${opt}</button>`).join('')}
+          </div>
+        </div>`;
+
+      lucide.createIcons();
+
+      document.querySelectorAll('.option').forEach(btn => btn.addEventListener('click', e => {
+        const i = +e.currentTarget.dataset.index;
+        if (i === q.correct) score++;
+        index++;
+        if (index < QUESTIONS.length) renderQuestion();
+        else renderResult();
+      }));
+    }
+
+    function renderResult() {
+      app.innerHTML = `
+        <div class='text-center p-6'>
+          <div class='mx-auto w-40 h-40 rounded-full bg-emerald-100 flex items-center justify-center shadow-md'>
+            <svg data-lucide='${score >= 6 ? 'check-circle' : 'x-circle'}' class='w-20 h-20 ${score >= 6 ? 'text-emerald-600' : 'text-amber-500'}'></svg>
+          </div>
+          <h3 class='text-2xl font-bold mt-4'>Resultado: ${score}/${QUESTIONS.length}</h3>
+          <p class='mt-2 text-slate-600'>${score>=9?"🌟 Especialista do conforto e cuidado!":score>=6?"🌼 Muito bem! Já és quase um mestre do bem-estar.":"🌱 Bom esforço! Vamos rever alguns cuidados."}</p>
+          <button id='restart' class='mt-6 px-4 py-2 rounded-lg bg-amber-500 text-white shadow'>Jogar de novo</button>
+        </div>`;
+      lucide.createIcons();
+      document.getElementById('restart').addEventListener('click', ()=>{index=0;score=0;renderQuestion();});
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
